@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Vòng quay may mắn Tết 2026</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Import map cho Firebase modular SDK -->
+    <script type="importmap">
+        {
+            "imports": {
+                "firebase/app": "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js",
+                "firebase/firestore": "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js",
+                "firebase/analytics": "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js"
+            }
+        }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f4c3a, #1e6b52);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 8px;
+            position: relative;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            background: rgba(255, 251, 240, 0.98);
+            backdrop-filter: blur(5px);
+            border-radius: 48px 48px 36px 36px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.4), 0 0 0 2px #d4af37 inset, 0 0 0 5px #b8860b inset;
+            padding: 18px 12px;
+            border: 4px solid #c9a84b;
+            position: relative;
+            z-index: 10;
+        }
+
+        .main-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .wheel-area {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(255,245,210,0.6);
+            border-radius: 48px;
+            padding: 15px 12px;
+            box-shadow: inset 0 0 30px #fff3c9, 0 10px 15px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .wheel-wrapper {
+            position: relative;
+            width: min(300px, 75vw);
+            height: min(300px, 75vw);
+            margin: 5px auto 10px;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5), 0 0 0 6px #e6c35c, 0 0 0 10px #2a7a5e;
+            background: #f1c40f;
+            display: block;
+            transition: filter 0.3s;
+        }
+
+        .pointer {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 18px solid transparent;
+            border-right: 18px solid transparent;
+            border-top: 40px solid #c0392b;
+            filter: drop-shadow(0 6px 3px #1a4a38);
+            z-index: 10;
+        }
+
+        .pointer::after {
+            content: "🧧";
+            position: absolute;
+            top: -48px;
+            left: -14px;
+            font-size: 1.8rem;
+            text-shadow: 2px 3px 2px black;
+        }
+
+        .cau-doi-mini {
+            text-align: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.2rem;
+            color: #b5432b;
+            background: #fff3d1;
+            padding: 8px 15px;
+            border-radius: 40px;
+            border: 2px solid #e6c35c;
+            margin: 5px 0 10px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 4px 0 #b38f40;
+            line-height: 1.3;
+        }
+
+        .input-group {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            border: 3px solid #c9a84b;
+            border-radius: 50px;
+            background: #fffcf0;
+            color: #1e4a3a;
+            font-weight: 500;
+            outline: none;
+            box-shadow: 0 5px 0 #4f7b68;
+        }
+
+        .admin-password-field {
+            width: 100%;
+            margin-bottom: 8px;
+        }
+
+        .admin-password-field input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 0.95rem;
+            border: 3px solid #c0392b;
+            border-radius: 50px;
+            background: #fff0f0;
+            outline: none;
+            box-shadow: 0 5px 0 #7b241c;
+        }
+
+        .btn-spin {
+            background: #2a7a5e;
+            border: none;
+            padding: 12px 16px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fffbe6;
+            border-radius: 50px;
+            width: 100%;
+            cursor: pointer;
+            box-shadow: 0 8px 0 #0d402f, 0 4px 15px #8bc34a;
+            transition: all 0.06s linear;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 2px solid #e6c35c;
+        }
+
+        .btn-spin:active {
+            transform: translateY(5px);
+            box-shadow: 0 3px 0 #0d402f, 0 6px 15px #8bc34a;
+        }
+
+        .btn-spin:disabled {
+            opacity: 0.5;
+            transform: translateY(3px);
+            box-shadow: 0 5px 0 #0d402f;
+        }
+
+        .result-box {
+            background: #0f3a2c;
+            color: #ffe484;
+            padding: 12px;
+            border-radius: 36px;
+            margin: 8px 0;
+            font-size: 1.1rem;
+            text-align: center;
+            border: 2px solid #e6c35c;
+            box-shadow: inset 0 0 15px #8bc34a;
+            line-height: 1.4;
+        }
+
+        .greeting-box {
+            background: #0f3a2c;
+            color: #fff0d0;
+            padding: 10px;
+            border-radius: 36px;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            text-align: center;
+            border: 2px solid #e6c35c;
+            font-style: italic;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Modal nhập thông tin */
+        .prize-modal {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(6px);
+            border-radius: 48px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            padding: 15px;
+        }
+
+        .prize-modal-content {
+            background: linear-gradient(145deg, #fffcf0, #fff3d6);
+            padding: 22px 18px;
+            border-radius: 48px;
+            border: 4px solid #e6c35c;
+            width: 95%;
+            max-width: 340px;
+            text-align: center;
+            box-shadow: 0 20px 30px rgba(0,0,0,0.3);
+        }
+
+        .prize-modal-content h3 {
+            color: #1d4e3d;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .prize-modal-content input,
+        .prize-modal-content select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 40px;
+            border: 2px solid #c9a84b;
+            font-size: 0.95rem;
+            background: white;
+            outline: none;
+        }
+
+        .prize-modal-content select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+
+        .prize-modal-content button {
+            background: #2a7a5e;
+            color: white;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 6px 0;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #1d5b45;
+            width: 100%;
+            transition: all 0.05s;
+            border: 1px solid #e6c35c;
+        }
+
+        .prize-modal-content button:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #1d5b45;
+        }
+
+        .close-modal-btn {
+            background: #b5432b !important;
+            box-shadow: 0 4px 0 #5e2618 !important;
+        }
+
+        .daily-checkin-btn, .quiz-btn {
+            background: #e6c35c;
+            color: #1d4e3d;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #b38f40;
+            width: 100%;
+            transition: all 0.05s;
+            border: 2px solid #b8860b;
+            margin-top: 8px;
+        }
+
+        .daily-checkin-btn:active, .quiz-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #b38f40;
+        }
+
+        .quiz-btn {
+            background: #d4a53c;
+        }
+
+        /* Modal quiz */
+        .quiz-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 15px;
+        }
+
+        .quiz-content {
+            background: linear-gradient(145deg, #fffcf0, #fff3d6);
+            padding: 25px 18px;
+            border-radius: 50px;
+            border: 6px solid #e6c35c;
+            width: 95%;
+            max-width: 400px;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        .quiz-content h2 {
+            color: #1d4e3d;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .question-item {
+            background: #fff8e0;
+            border-radius: 30px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 2px solid #c9a84b;
+            text-align: left;
+        }
+
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1d4e3d;
+            font-size: 0.95rem;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 40px;
+            border: 2px solid #c9a84b;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #2a7a5e;
+        }
+
+        .quiz-footer {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-footer button {
+            flex: 1;
+            padding: 14px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #b38f40;
+        }
+
+        #submitQuizBtn {
+            background: #2a7a5e;
+            color: white;
+        }
+
+        #closeQuizBtn {
+            background: #b5432b;
+            color: white;
+        }
+
+        /* Modal điểm danh */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 15px;
+        }
+
+        .modal-box {
+            background: linear-gradient(145deg, #fffcf0, #fff3d6);
+            padding: 25px 18px;
+            border-radius: 50px;
+            border: 6px solid #e6c35c;
+            width: 95%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 25px 40px rgba(0,0,0,0.4);
+        }
+
+        .modal-box h2 {
+            color: #1d4e3d;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 14px;
+            margin: 15px 0;
+            border-radius: 50px;
+            border: 3px solid #c9a84b;
+            font-size: 1rem;
+            background: white;
+            outline: none;
+        }
+
+        .code-display {
+            background: #fff3d1;
+            border: 3px solid #e6c35c;
+            border-radius: 50px;
+            padding: 12px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: inset 0 2px 5px #b38f40;
+        }
+
+        .code-display span {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1d4e3d;
+            letter-spacing: 1px;
+            word-break: break-all;
+        }
+
+        .copy-code-btn {
+            background: #2a7a5e;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #1d5b45;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .copy-code-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #1d5b45;
+        }
+
+        .modal-box button {
+            width: 100%;
+            padding: 14px;
+            margin: 5px 0;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.05s;
+        }
+
+        #submitCheckinBtn {
+            background: #2a7a5e;
+            color: white;
+            box-shadow: 0 5px 0 #1d5b45;
+        }
+
+        #closeCheckinBtn {
+            background: #b5432b;
+            color: white;
+            box-shadow: 0 5px 0 #5e2618;
+        }
+
+        .modal-box button:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Admin panel */
+        .admin-panel {
+            background: #1d4e3de0;
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            padding: 18px 12px;
+            border: 6px solid #e6c35c;
+            margin-top: 15px;
+        }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 2px dashed #e6c35c;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+        }
+
+        .admin-header h2 {
+            color: #ffe484;
+            font-size: 1.6rem;
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .btn-logout {
+            background: #b5432b;
+            color: #ffe484;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #5e2618;
+        }
+
+        .prize-select {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .prize-select select, .prize-select button, .prize-select input {
+            padding: 10px 12px;
+            font-size: 0.9rem;
+            border-radius: 40px;
+            border: 2px solid #e6c35c;
+            flex: 1 1 150px;
+            background: #fffcf0;
+            font-weight: 600;
+        }
+
+        .prize-select button {
+            background: #2a7a5e;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 0 #1d5b45;
+        }
+
+        .prize-select input {
+            background: white;
+        }
+
+        .table-wrapper {
+            max-height: 350px;
+            overflow: auto;
+            border-radius: 36px;
+            background: #fffcf0;
+            padding: 2px;
+        }
+
+        .code-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+        }
+
+        .code-table th {
+            background: #1d5b45;
+            color: #ffe484;
+            padding: 8px 2px;
+            font-size: 0.8rem;
+            position: sticky;
+            top: 0;
+        }
+
+        .code-table td {
+            padding: 6px 2px;
+            border-bottom: 1px solid #c9a84b;
+            text-align: center;
+            background: #fffef5;
+        }
+
+        .used-badge, .unused-badge, .disabled-badge, .pending-badge {
+            padding: 3px 6px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            display: inline-block;
+        }
+        .used-badge { background: #2a7a5e; color: white; }
+        .unused-badge { background: #b5432b; color: white; }
+        .disabled-badge { background: #7f7f7f; color: white; }
+        .pending-badge { background: #e6c35c; color: #1d4e3d; }
+
+        .copy-btn, .delete-btn {
+            background: none;
+            border: none;
+            font-size: 0.9rem;
+            margin: 0 2px;
+            cursor: pointer;
+        }
+        .copy-btn { color: #1d5b45; }
+        .delete-btn { color: #b5432b; }
+    </style>
+</head>
+<body>
+<div class="container" id="appContainer">
+    <!-- Khu vực chính -->
+    <div class="main-panel" id="mainPanel">
+        <div class="wheel-area">
+            <div class="wheel-wrapper">
+                <canvas id="wheelCanvas" width="400" height="400"></canvas>
+                <div class="pointer"></div>
+                <!-- Modal nhập thông tin trúng thưởng -->
+                <div id="prizeModal" class="prize-modal hidden">
+                    <div class="prize-modal-content">
+                        <h3 id="modalTitle">🎉 CHÚC MỪNG!</h3>
+                        <div id="emailFormModal">
+                            <input type="email" id="emailInputModal" placeholder="✉️ Email của bạn">
+                        </div>
+                        <div id="phoneFormModal" class="hidden">
+                            <select id="carrierSelectModal">
+                                <option value="">-- Chọn nhà mạng --</option>
+                                <option value="Viettel">Viettel</option>
+                                <option value="Vinaphone">Vinaphone</option>
+                                <option value="Mobifone">Mobifone</option>
+                                <option value="Vietnamobile">Vietnamobile</option>
+                                <option value="Gmobile">Gmobile</option>
+                            </select>
+                            <input type="tel" id="phoneInputModal" placeholder="📱 Số điện thoại nhận thẻ">
+                        </div>
+                        <button id="submitPrizeModalBtn"><i class="fas fa-gift"></i> NHẬN THƯỞNG</button>
+                        <button id="closePrizeModalBtn" class="close-modal-btn">Đóng</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu đối nhỏ dưới vòng quay -->
+            <div class="cau-doi-mini">
+                <span>Phú quý tài lộc - Vinh hoa phát đạt</span>
+            </div>
+
+            <div style="width: 100%;">
+                <div class="input-group">
+                    <input type="text" id="nameInput" placeholder="👤 Nhập tên của bạn" autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <input type="text" id="codeInput" placeholder="🔐 Nhập mã quay" autocomplete="off">
+                </div>
+                <!-- Ô nhập mật khẩu admin (ẩn) -->
+                <div id="adminPasswordField" class="admin-password-field hidden">
+                    <input type="password" id="adminPasswordInput" placeholder="🔑 Nhập mật khẩu admin">
+                </div>
+                <button class="btn-spin" id="spinBtn"><i class="fas fa-sync-alt"></i> QUAY</button>
+            </div>
+        </div>
+
+        <div class="info-area" id="infoArea">
+            <!-- Greeting box chỉ hiện khi có tên -->
+            <div id="greetingBox" class="greeting-box"></div>
+
+            <div id="defaultMessage" class="result-box">
+                🎋 HÃY NHẬP MÃ QUAY 🎋
+            </div>
+            <div id="spinResult" class="result-box hidden"></div>
+            
+            <!-- Nút điểm danh và đố vui -->
+            <div style="margin-top: 12px;">
+                <button id="dailyCheckinBtn" class="daily-checkin-btn"><i class="fas fa-calendar-check"></i> ĐIỂM DANH NHẬN MÃ</button>
+                <button id="quizBtn" class="quiz-btn"><i class="fas fa-question-circle"></i> ĐỐ VUI - NHẬN LƯỢT QUAY</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Khu vực Admin -->
+    <div id="adminPanel" class="admin-panel hidden">
+        <div class="admin-header">
+            <h2><i class="fas fa-crown"></i> Quản trị</h2>
+            <button class="btn-logout" id="logoutBtn">Thoát</button>
+        </div>
+        
+        <!-- Tạo mã mới -->
+        <div class="prize-select">
+            <select id="prizeSelect">
+                <option value="Thẻ ĐT 10.000">Thẻ ĐT 10.000</option>
+                <option value="Thẻ ĐT 20.000">Thẻ ĐT 20.000</option>
+                <option value="Thẻ ĐT 50.000">Thẻ ĐT 50.000</option>
+                <option value="May mắn lần sau">May mắn lần sau</option>
+                <option value="Voucher BHX 50.000">Voucher BHX 50k</option>
+                <option value="Voucher BHX 100.000">Voucher BHX 100k</option>
+                <option value="Tiền mặt 10.000">Tiền mặt 10.000</option>
+                <option value="Tiền mặt 20.000">Tiền mặt 20.000</option>
+                <option value="Tiền mặt 50.000">Tiền mặt 50.000</option>
+                <option value="Tiền mặt 100.000">Tiền mặt 100.000</option>
+                <option value="Tiền mặt 200.000">Tiền mặt 200.000</option>
+            </select>
+            <button id="generateBtn"><i class="fas fa-plus"></i> Tạo mã</button>
+        </div>
+
+        <!-- Gán giải cho mã chưa có thưởng -->
+        <div class="prize-select">
+            <input type="text" id="assignCodeInput" placeholder="Mã cần gán">
+            <select id="assignPrizeSelect">
+                <option value="Thẻ ĐT 10.000">Thẻ ĐT 10.000</option>
+                <option value="Thẻ ĐT 20.000">Thẻ ĐT 20.000</option>
+                <option value="Thẻ ĐT 50.000">Thẻ ĐT 50.000</option>
+                <option value="May mắn lần sau">May mắn lần sau</option>
+                <option value="Voucher BHX 50.000">Voucher BHX 50k</option>
+                <option value="Voucher BHX 100.000">Voucher BHX 100k</option>
+                <option value="Tiền mặt 10.000">Tiền mặt 10.000</option>
+                <option value="Tiền mặt 20.000">Tiền mặt 20.000</option>
+                <option value="Tiền mặt 50.000">Tiền mặt 50.000</option>
+                <option value="Tiền mặt 100.000">Tiền mặt 100.000</option>
+                <option value="Tiền mặt 200.000">Tiền mặt 200.000</option>
+            </select>
+            <button id="assignPrizeBtn" style="background:#2a7a5e;">Gán giải</button>
+        </div>
+
+        <!-- Đình chỉ mã -->
+        <div class="prize-select">
+            <input type="text" id="disableCodeInput" placeholder="Mã cần đình chỉ">
+            <button id="disableCodeBtn" style="background:#b5432b;">Đình chỉ</button>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="code-table">
+                <thead><tr><th>Mã</th><th>Giải</th><th>Trạng thái</th><th>Tên KH</th><th>Email/SĐT</th><th>Nhà mạng</th><th>IP</th><th>Nguồn</th><th>Thời gian</th><th>Thao tác</th></tr></thead>
+                <tbody id="codeList"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal điểm danh -->
+<div id="checkinModal" class="modal-overlay hidden">
+    <div class="modal-box">
+        <h2>🎯 ĐIỂM DANH</h2>
+        <input type="tel" id="checkinPhone" placeholder="Số điện thoại">
+        <p style="color: #1d5b45; font-size:0.85rem; margin:5px 0;"><i class="fas fa-info-circle"></i> Mỗi IP chỉ điểm danh 1 lần/ngày</p>
+        
+        <div id="checkinResultArea" class="hidden">
+            <div class="code-display">
+                <span id="generatedCode">TETABCD</span>
+                <button id="copyCodeBtn" class="copy-code-btn"><i class="fas fa-copy"></i> Copy</button>
+            </div>
+            <p style="color: #1d5b45; font-size:0.85rem;">Mã có hiệu lực sau 2 tiếng</p>
+        </div>
+
+        <button id="submitCheckinBtn">Xác nhận điểm danh</button>
+        <button id="closeCheckinBtn">Đóng</button>
+    </div>
+</div>
+
+<!-- Modal đố vui -->
+<div id="quizModal" class="quiz-modal hidden">
+    <div class="quiz-content" id="quizContent">
+        <h2>🎯 ĐỐ VUI NGÂN HÀNG</h2>
+        <div id="quizQuestions"></div>
+        <div class="quiz-footer">
+            <button id="submitQuizBtn">Nộp bài</button>
+            <button id="closeQuizBtn">Đóng</button>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    // ==================== FIREBASE INIT ====================
+    import { initializeApp } from 'firebase/app';
+    import { getAnalytics } from 'firebase/analytics';
+    import { getFirestore, collection, doc, setDoc, getDoc, getDocs, query, orderBy, updateDoc, serverTimestamp, deleteDoc, where } from 'firebase/firestore';
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBm7tCBs4IsP_C9h7Ibd4tFxOMGbfMEjNQ",
+        authDomain: "binhchon-c7486.firebaseapp.com",
+        projectId: "binhchon-c7486",
+        storageBucket: "binhchon-c7486.firebasestorage.app",
+        messagingSenderId: "653502729779",
+        appId: "1:653502729779:web:2b7fb7e5d20a6e4b06dd46",
+        measurementId: "G-KLLSRRLYB1"
+    };
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+
+    // ==================== DANH SÁCH GIẢI THƯỞNG ====================
+    const prizeList = [
+        "Thẻ ĐT 10.000",
+        "Thẻ ĐT 20.000",
+        "Thẻ ĐT 50.000",
+        "May mắn lần sau",
+        "Voucher BHX 50.000",
+        "Voucher BHX 100.000",
+        "Tiền mặt 10.000",
+        "Tiền mặt 20.000",
+        "Tiền mặt 50.000",
+        "Tiền mặt 100.000",
+        "Tiền mặt 200.000"
+    ];
+
+    // ==================== 50 CÂU HỎI VỀ NGÂN HÀNG ====================
+    const quizQuestions = [
+        {
+            question: "Ngân hàng nào có tên viết tắt là VCB?",
+            options: ["A. VietinBank", "B. Vietcombank", "C. BIDV", "D. Agribank"],
+            correct: 1
+        },
+        {
+            question: "SWIFT code là gì?",
+            options: ["A. Mã số thuế", "B. Mã định danh ngân hàng quốc tế", "C. Số tài khoản", "D. Mã bảo mật"],
+            correct: 1
+        },
+        {
+            question: "Ngân hàng Nhà nước Việt Nam được thành lập năm nào?",
+            options: ["A. 1945", "B. 1951", "C. 1954", "D. 1975"],
+            correct: 1
+        },
+        {
+            question: "Thẻ tín dụng là loại thẻ?",
+            options: ["A. Chi tiêu trước trả sau", "B. Chi tiêu sau trả trước", "C. Nạp tiền mới dùng được", "D. Rút tiền mặt không kỳ hạn"],
+            correct: 0
+        },
+        {
+            question: "BIDV là viết tắt của?",
+            options: ["A. Ngân hàng Đầu tư và Phát triển Việt Nam", "B. Ngân hàng Công thương Việt Nam", "C. Ngân hàng Ngoại thương Việt Nam", "D. Ngân hàng Nông nghiệp"],
+            correct: 0
+        },
+        {
+            question: "Lãi suất cơ bản do ai công bố?",
+            options: ["A. Bộ Tài chính", "B. Ngân hàng Nhà nước", "C. Kho bạc Nhà nước", "D. Tổng cục Thống kê"],
+            correct: 1
+        },
+        {
+            question: "Agribank là ngân hàng?",
+            options: ["A. Thương mại cổ phần", "B. Thương mại nhà nước", "C. Liên doanh", "D. 100% vốn nước ngoài"],
+            correct: 1
+        },
+        {
+            question: "Techcombank thuộc loại hình ngân hàng nào?",
+            options: ["A. Ngân hàng nhà nước", "B. Ngân hàng thương mại cổ phần", "C. Ngân hàng liên doanh", "D. Ngân hàng 100% vốn nước ngoài"],
+            correct: 1
+        },
+        {
+            question: "IBAN là mã số dùng trong?",
+            options: ["A. Giao dịch nội địa", "B. Giao dịch quốc tế", "C. Chứng khoán", "D. Bảo hiểm"],
+            correct: 1
+        },
+        {
+            question: "Ngân hàng nào sau đây là ngân hàng 100% vốn nước ngoài tại Việt Nam?",
+            options: ["A. HSBC", "B. VietinBank", "C. Sacombank", "D. MB Bank"],
+            correct: 0
+        },
+        {
+            question: "Thẻ ATM có thể thực hiện giao dịch nào?",
+            options: ["A. Rút tiền mặt", "B. Chuyển khoản", "C. Thanh toán hóa đơn", "D. Tất cả các giao dịch trên"],
+            correct: 3
+        },
+        {
+            question: "Ngân hàng MB còn có tên gọi khác là?",
+            options: ["A. Quân đội", "B. Công thương", "C. Ngoại thương", "D. Đầu tư"],
+            correct: 0
+        },
+        {
+            question: "TPBank là viết tắt của?",
+            options: ["A. Ngân hàng Tiên Phong", "B. Ngân hàng Phương Đông", "C. Ngân hàng Sài Gòn", "D. Ngân hàng Quốc tế"],
+            correct: 0
+        },
+        {
+            question: "Thẻ ghi nợ quốc tế thường có logo?",
+            options: ["A. Visa/MasterCard", "B. JCB", "C. American Express", "D. Tất cả đều có thể"],
+            correct: 3
+        },
+        {
+            question: "Ngân hàng ACB là viết tắt của?",
+            options: ["A. Ngân hàng Á Châu", "B. Ngân hàng An Bình", "C. Ngân hàng Đại Tín", "D. Ngân hàng Nam Á"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng HDBank có trụ sở chính tại?",
+            options: ["A. Hà Nội", "B. Đà Nẵng", "C. TP. Hồ Chí Minh", "D. Cần Thơ"],
+            correct: 2
+        },
+        {
+            question: "Sacombank được thành lập năm nào?",
+            options: ["A. 1991", "B. 1995", "C. 2001", "D. 2005"],
+            correct: 0
+        },
+        {
+            question: "VPBank là ngân hàng?",
+            options: ["A. Thương mại cổ phần", "B. Nhà nước", "C. Liên doanh", "D. Nước ngoài"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng nào có tên đầy đủ là Ngân hàng Phát triển Nhà đồng bằng sông Cửu Long?",
+            options: ["A. MHB", "B. BIDV", "C. VietinBank", "D. Agribank"],
+            correct: 0
+        },
+        {
+            question: "Thẻ tín dụng American Express được phát hành bởi?",
+            options: ["A. Amex", "B. Visa", "C. MasterCard", "D. JCB"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng OCB là viết tắt của?",
+            options: ["A. Ngân hàng Phương Đông", "B. Ngân hàng Đại Dương", "C. Ngân hàng Quốc dân", "D. Ngân hàng Sài Gòn"],
+            correct: 1
+        },
+        {
+            question: "Eximbank thuộc nhóm ngân hàng nào?",
+            options: ["A. Thương mại cổ phần", "B. Liên doanh", "C. Nhà nước", "D. Nước ngoài"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng có mã PIN là gì?",
+            options: ["A. Số bí mật cá nhân", "B. Số tài khoản", "C. Mã xác thực giao dịch", "D. Số thẻ"],
+            correct: 0
+        },
+        {
+            question: "Shinhan Bank là ngân hàng của nước nào?",
+            options: ["A. Hàn Quốc", "B. Nhật Bản", "C. Trung Quốc", "D. Singapore"],
+            correct: 0
+        },
+        {
+            question: "Standard Chartered có nguồn gốc từ?",
+            options: ["A. Anh", "B. Mỹ", "C. Pháp", "D. Đức"],
+            correct: 0
+        },
+        {
+            question: "Citibank là ngân hàng của nước nào?",
+            options: ["A. Mỹ", "B. Anh", "C. Canada", "D. Úc"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng nào phát hành thẻ JCB?",
+            options: ["A. Nhật Bản", "B. Hàn Quốc", "C. Trung Quốc", "D. Thái Lan"],
+            correct: 0
+        },
+        {
+            question: "Thẻ thanh toán quốc tế phổ biến nhất là?",
+            options: ["A. Visa", "B. MasterCard", "C. Amex", "D. Cả A và B"],
+            correct: 3
+        },
+        {
+            question: "Ngân hàng UOB có trụ sở chính tại?",
+            options: ["A. Singapore", "B. Malaysia", "C. Indonesia", "D. Thái Lan"],
+            correct: 0
+        },
+        {
+            question: "MSB là viết tắt của ngân hàng nào?",
+            options: ["A. Ngân hàng Hàng Hải", "B. Ngân hàng Quân đội", "C. Ngân hàng Sài Gòn", "D. Ngân hàng Đông Á"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng Nam Á có tên giao dịch là?",
+            options: ["A. NamABank", "B. SouthernBank", "C. AsiaBank", "D. VietABank"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng Bắc Á có tên viết tắt là?",
+            options: ["A. BacABank", "B. NorthABank", "C. BAB", "D. NAB"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng Đông Á có tên tiếng Anh là?",
+            options: ["A. DongA Bank", "B. East Asia Bank", "C. Oriental Bank", "D. Asia Commercial Bank"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng Kiên Long có trụ sở tại?",
+            options: ["A. Kiên Giang", "B. Cần Thơ", "C. TP.HCM", "D. Hà Nội"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng Xăng dầu Petrolimex có tên viết tắt là?",
+            options: ["A. PG Bank", "B. Petrolimex Bank", "C. PGBank", "D. PLX Bank"],
+            correct: 2
+        },
+        {
+            question: "Ngân hàng Việt Á nay là ngân hàng nào?",
+            options: ["A. VietABank", "B. VietinBank", "C. BIDV", "D. Agribank"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng Liên doanh Việt Nga có tên là?",
+            options: ["A. VRB", "B. VBR", "C. RVB", "D. RBV"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng nào sau đây là ngân hàng chính sách?",
+            options: ["A. VBSP", "B. BIDV", "C. VietinBank", "D. Agribank"],
+            correct: 0
+        },
+        {
+            question: "Phí thường niên thẻ tín dụng là?",
+            options: ["A. Phí mở thẻ", "B. Phí sử dụng hàng năm", "C. Phí rút tiền", "D. Phí chậm thanh toán"],
+            correct: 1
+        },
+        {
+            question: "Ngân hàng nào có cổ phần của Viettel?",
+            options: ["A. MB Bank", "B. VietinBank", "C. BIDV", "D. Agribank"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng số là gì?",
+            options: ["A. Ngân hàng không có chi nhánh", "B. Ngân hàng 100% online", "C. Ngân hàng truyền thống", "D. Cả A và B"],
+            correct: 3
+        },
+        {
+            question: "Timo là ngân hàng số của ngân hàng nào?",
+            options: ["A. VietinBank", "B. BIDV", "C. VPBank", "D. MB"],
+            correct: 2
+        },
+        {
+            question: "YOLO là ứng dụng của ngân hàng nào?",
+            options: ["A. VPBank", "B. TPBank", "C. Techcombank", "D. Sacombank"],
+            correct: 1
+        },
+        {
+            question: "LiveBank là sản phẩm của ngân hàng nào?",
+            options: ["A. TPBank", "B. VPBank", "C. Techcombank", "D. MB"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng nào phát hành thẻ Success?",
+            options: ["A. Vietcombank", "B. VietinBank", "C. BIDV", "D. Agribank"],
+            correct: 0
+        },
+        {
+            question: "Thẻ Napas là thẻ gì?",
+            options: ["A. Thẻ ghi nợ nội địa", "B. Thẻ tín dụng quốc tế", "C. Thẻ trả trước", "D. Thẻ vàng"],
+            correct: 0
+        },
+        {
+            question: "Mã CVV trên thẻ là gì?",
+            options: ["A. Mã bảo mật mặt sau thẻ", "B. Số thẻ", "C. Ngày hết hạn", "D. Tên chủ thẻ"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng nào có nhiều chi nhánh nhất Việt Nam?",
+            options: ["A. Agribank", "B. Vietcombank", "C. BIDV", "D. VietinBank"],
+            correct: 0
+        },
+        {
+            question: "Ngân hàng nào có vốn điều lệ lớn nhất Việt Nam?",
+            options: ["A. Vietcombank", "B. BIDV", "C. VietinBank", "D. Agribank"],
+            correct: 1
+        },
+        {
+            question: "Lãi suất tiết kiệm cao nhất thường ở ngân hàng nào?",
+            options: ["A. Ngân hàng nhà nước", "B. Ngân hàng thương mại cổ phần", "C. Ngân hàng 100% vốn nước ngoài", "D. Ngân hàng liên doanh"],
+            correct: 1
+        }
+    ];
+
+    // ==================== BIẾN TOÀN CỤC ====================
+    const canvas = document.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+    const spinBtn = document.getElementById('spinBtn');
+    const nameInput = document.getElementById('nameInput');
+    const codeInput = document.getElementById('codeInput');
+    const adminPasswordField = document.getElementById('adminPasswordField');
+    const adminPasswordInput = document.getElementById('adminPasswordInput');
+    const spinResult = document.getElementById('spinResult');
+    const defaultMsg = document.getElementById('defaultMessage');
+    const adminPanel = document.getElementById('adminPanel');
+    const mainPanel = document.getElementById('mainPanel');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const generateBtn = document.getElementById('generateBtn');
+    const prizeSelect = document.getElementById('prizeSelect');
+    const codeListBody = document.getElementById('codeList');
+    const disableCodeInput = document.getElementById('disableCodeInput');
+    const disableCodeBtn = document.getElementById('disableCodeBtn');
+    const assignCodeInput = document.getElementById('assignCodeInput');
+    const assignPrizeSelect = document.getElementById('assignPrizeSelect');
+    const assignPrizeBtn = document.getElementById('assignPrizeBtn');
+    const greetingBox = document.getElementById('greetingBox');
+
+    // Modal trúng thưởng
+    const prizeModal = document.getElementById('prizeModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const emailFormModal = document.getElementById('emailFormModal');
+    const phoneFormModal = document.getElementById('phoneFormModal');
+    const emailInputModal = document.getElementById('emailInputModal');
+    const carrierSelectModal = document.getElementById('carrierSelectModal');
+    const phoneInputModal = document.getElementById('phoneInputModal');
+    const submitPrizeModalBtn = document.getElementById('submitPrizeModalBtn');
+    const closePrizeModalBtn = document.getElementById('closePrizeModalBtn');
+
+    // Modal điểm danh
+    const checkinModal = document.getElementById('checkinModal');
+    const checkinPhone = document.getElementById('checkinPhone');
+    const submitCheckinBtn = document.getElementById('submitCheckinBtn');
+    const closeCheckinBtn = document.getElementById('closeCheckinBtn');
+    const dailyCheckinBtn = document.getElementById('dailyCheckinBtn');
+    const checkinResultArea = document.getElementById('checkinResultArea');
+    const generatedCode = document.getElementById('generatedCode');
+    const copyCodeBtn = document.getElementById('copyCodeBtn');
+
+    // Modal quiz
+    const quizModal = document.getElementById('quizModal');
+    const quizQuestionsDiv = document.getElementById('quizQuestions');
+    const submitQuizBtn = document.getElementById('submitQuizBtn');
+    const closeQuizBtn = document.getElementById('closeQuizBtn');
+    const quizBtn = document.getElementById('quizBtn');
+
+    let currentRotation = 0;
+    let spinning = false;
+    let currentCodeDoc = null;
+    let currentPrize = null;
+    let isCardPrize = false;
+    let userIP = '';
+    let adminStep = false;
+
+    // Số điện thoại admin để test (không check IP)
+    const ADMIN_TEST_PHONE = '0987789987';
+
+    const greetings = [
+        'chúc bạn may mắn và phát tài!',
+        'vạn sự như ý, tỷ sự như mơ!',
+        'tiền vào như nước, phúc lộc đầy nhà!',
+        'phú quý song toàn, an khang thịnh vượng!',
+        'cung hỉ phát tài, vạn sự hanh thông!',
+        'một năm mới bình an và hạnh phúc!'
+    ];
+
+    async function fetchIP() {
+        try {
+            const res = await fetch('https://api.ipify.org?format=json');
+            const data = await res.json();
+            userIP = data.ip;
+        } catch {
+            userIP = 'unknown';
+        }
+    }
+    fetchIP();
+
+    function drawWheel(rotation = 0) {
+        const width = canvas.width;
+        const height = canvas.height;
+        const centerX = width / 2;
+        const centerY = height / 2;
+        const radius = width * 0.4;
+        ctx.clearRect(0, 0, width, height);
+        ctx.shadowBlur = 6;
+        ctx.shadowColor = '#00000060';
+
+        const anglePerSegment = (2 * Math.PI) / prizeList.length;
+        for (let i = 0; i < prizeList.length; i++) {
+            const startAngle = i * anglePerSegment + rotation;
+            const endAngle = startAngle + anglePerSegment;
+            ctx.beginPath();
+            ctx.moveTo(centerX, centerY);
+            ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+            ctx.closePath();
+            ctx.fillStyle = ['#e67e22','#2ecc71','#e74c3c','#f1c40f','#3498db','#9b59b6','#1abc9c','#e67e22','#2ecc71','#e74c3c','#f1c40f'][i];
+            ctx.fill();
+            ctx.strokeStyle = '#f9e076';
+            ctx.lineWidth = 1.8;
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.rotate(startAngle + anglePerSegment / 2);
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FFF5E0';
+            ctx.shadowColor = '#1f4d3e';
+            ctx.shadowBlur = 5;
+            ctx.font = 'bold 10px "Montserrat", sans-serif';
+            let text = prizeList[i];
+            if (text.includes('Voucher')) text = 'Voucher';
+            if (text.includes('Thẻ')) text = text.replace('Thẻ ĐT', 'Thẻ');
+            if (text.length > 10) text = text.substring(0, 8) + '..';
+            ctx.fillText(text, radius * 0.7, 0);
+            ctx.restore();
+        }
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, 22, 0, 2 * Math.PI);
+        ctx.fillStyle = '#f9cf5c';
+        ctx.fill();
+        ctx.strokeStyle = '#1d5b45';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+    }
+
+    drawWheel(currentRotation);
+
+    function spinToPrize(prizeIndex, callback) {
+        if (spinning) return;
+        spinning = true;
+        spinBtn.disabled = true;
+        nameInput.disabled = true;
+        codeInput.disabled = true;
+
+        const anglePerSegment = (2 * Math.PI) / prizeList.length;
+        const targetMidAngle = prizeIndex * anglePerSegment + anglePerSegment / 2;
+        let targetRotation = (-Math.PI/2 - targetMidAngle + 2*Math.PI) % (2*Math.PI);
+        const spins = 6;
+        const finalRotation = targetRotation + spins * 2 * Math.PI;
+
+        const startTime = performance.now();
+        const startRot = currentRotation;
+        const duration = 5000;
+
+        function animate(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const easeOut = 1 - Math.pow(1 - progress, 4);
+            currentRotation = startRot + (finalRotation - startRot) * easeOut;
+            drawWheel(currentRotation);
+
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            } else {
+                currentRotation = targetRotation;
+                drawWheel(currentRotation);
+                spinning = false;
+                spinBtn.disabled = false;
+                nameInput.disabled = false;
+                codeInput.disabled = false;
+                if (callback) callback();
+            }
+        }
+        requestAnimationFrame(animate);
+    }
+
+    // Admin auth
+    const ADMIN_EMAIL = 'adminmkt@gmail.com';
+    const ADMIN_PASS = 'admin123';
+
+    function isAdminLoggedIn() {
+        return sessionStorage.getItem('admin') === 'true';
+    }
+    function showAdminPanel(show) {
+        if (show) {
+            adminPanel.classList.remove('hidden');
+            mainPanel.classList.add('hidden');
+            loadCodes();
+        } else {
+            adminPanel.classList.add('hidden');
+            mainPanel.classList.remove('hidden');
+        }
+    }
+
+    codeInput.addEventListener('input', () => {
+        if (codeInput.value === ADMIN_EMAIL) {
+            adminPasswordField.classList.remove('hidden');
+            adminStep = true;
+        } else {
+            adminPasswordField.classList.add('hidden');
+            adminStep = false;
+        }
+    });
+
+    async function loadCodes() {
+        try {
+            const q = query(collection(db, "spin_codes"), orderBy("createdAt", "desc"));
+            const snap = await getDocs(q);
+            let html = '';
+            snap.forEach(d => {
+                const data = d.data();
+                let status = '';
+                if (data.disabled) status = '<span class="disabled-badge">Đình chỉ</span>';
+                else if (data.used) status = '<span class="used-badge">Đã dùng</span>';
+                else if (data.prize === 'Chờ gán' || !data.prize) status = '<span class="pending-badge">Chờ gán</span>';
+                else status = '<span class="unused-badge">Chưa dùng</span>';
+                
+                const emailOrPhone = data.email || data.phone || '—';
+                const carrier = data.carrier || '—';
+                const name = data.customerName || '—';
+                const ip = data.ip || '—';
+                const source = data.checkin ? 'Điểm danh' : (data.quiz ? 'Đố vui' : 'Admin tạo');
+                const time = data.usedAt ? new Date(data.usedAt.seconds*1000).toLocaleString('vi-VN') : (data.createdAt ? new Date(data.createdAt.seconds*1000).toLocaleString('vi-VN') : '—');
+                
+                html += `<tr>
+                    <td><strong>${d.id}</strong> <button class="copy-btn" data-code="${d.id}"><i class="fas fa-copy"></i></button></td>
+                    <td>${data.prize || 'Chưa có'}</td>
+                    <td>${status}</td>
+                    <td>${name}</td>
+                    <td>${emailOrPhone}</td>
+                    <td>${carrier}</td>
+                    <td>${ip}</td>
+                    <td>${source}</td>
+                    <td>${time}</td>
+                    <td>
+                        <button class="delete-btn" data-code="${d.id}"><i class="fas fa-trash"></i></button>
+                        <button class="disable-single" data-code="${d.id}" style="background:#b5432b; color:white; border:none; border-radius:20px; padding:3px 6px; font-size:0.7rem;">Đình chỉ</button>
+                    </td>
+                </tr>`;
+            });
+            codeListBody.innerHTML = html || '<tr><td colspan="10" style="padding:15px;">Chưa có mã</td></tr>';
+            
+            document.querySelectorAll('.copy-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const code = e.currentTarget.dataset.code;
+                    navigator.clipboard.writeText(code);
+                    alert('Đã copy mã ' + code);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    if (confirm('Xóa mã này?')) {
+                        const code = e.currentTarget.dataset.code;
+                        await deleteDoc(doc(db, "spin_codes", code));
+                        loadCodes();
+                    }
+                });
+            });
+
+            document.querySelectorAll('.disable-single').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    const code = e.target.dataset.code;
+                    await updateDoc(doc(db, "spin_codes", code), { disabled: true });
+                    loadCodes();
+                });
+            });
+        } catch (e) {
+            alert('Lỗi tải danh sách: ' + e.message);
+        }
+    }
+
+    async function generateCode() {
+        const prize = prizeSelect.value;
+        const code = 'TET' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        try {
+            await setDoc(doc(db, "spin_codes", code), {
+                prize: prize,
+                used: false,
+                disabled: false,
+                createdAt: serverTimestamp(),
+                email: null,
+                phone: null,
+                carrier: null,
+                customerName: null,
+                ip: null
+            });
+            loadCodes();
+            alert(`✅ Tạo mã: ${code} (${prize})`);
+        } catch (error) {
+            alert('Lỗi: ' + error.message);
+        }
+    }
+
+    async function disableCode() {
+        const code = disableCodeInput.value.trim();
+        if (!code) return alert('Nhập mã cần đình chỉ');
+        try {
+            await updateDoc(doc(db, "spin_codes", code), { disabled: true });
+            alert('Đã đình chỉ mã ' + code);
+            disableCodeInput.value = '';
+            loadCodes();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+
+    // Gán giải cho mã
+    async function assignPrize() {
+        const code = assignCodeInput.value.trim();
+        const prize = assignPrizeSelect.value;
+        if (!code) return alert('Nhập mã cần gán');
+        try {
+            const docRef = doc(db, "spin_codes", code);
+            const docSnap = await getDoc(docRef);
+            if (!docSnap.exists()) {
+                alert('Mã không tồn tại');
+                return;
+            }
+            await updateDoc(docRef, { prize: prize });
+            alert(`Đã gán giải ${prize} cho mã ${code}`);
+            assignCodeInput.value = '';
+            loadCodes();
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+
+    async function handleSpin() {
+        const rawCode = codeInput.value.trim();
+        const customerName = nameInput.value.trim();
+        
+        if (adminStep) {
+            const password = adminPasswordInput.value.trim();
+            if (password === ADMIN_PASS) {
+                sessionStorage.setItem('admin', 'true');
+                showAdminPanel(true);
+                adminPasswordField.classList.add('hidden');
+                codeInput.value = '';
+                adminPasswordInput.value = '';
+                adminStep = false;
+            } else {
+                alert('Sai mật khẩu admin!');
+            }
+            return;
+        }
+
+        if (!rawCode) return alert('Vui lòng nhập mã quay!');
+
+        if (spinning) return;
+        try {
+            const docRef = doc(db, "spin_codes", rawCode);
+            const docSnap = await getDoc(docRef);
+            if (!docSnap.exists()) {
+                alert('❌ Mã không tồn tại!');
+                return;
+            }
+            const data = docSnap.data();
+            if (data.disabled) {
+                alert('⚠️ Mã đã bị đình chỉ!');
+                return;
+            }
+            if (data.used) {
+                alert('⚠️ Mã đã được sử dụng!');
+                return;
+            }
+            // Kiểm tra mã có hiệu lực sau 2h (chỉ với mã từ điểm danh/đố vui)
+            if (data.checkin || data.quiz) {
+                const createdAt = data.createdAt;
+                if (createdAt) {
+                    const now = new Date();
+                    const createdTime = createdAt.toDate();
+                    const diffHours = (now - createdTime) / (1000 * 60 * 60);
+                    if (diffHours < 2) {
+                        alert('⏳ Mã này chỉ có hiệu lực sau 2 tiếng kể từ khi nhận. Vui lòng quay lại sau!');
+                        return;
+                    }
+                }
+            }
+            
+            const prize = data.prize;
+            if (prize === 'Chờ gán' || !prize) {
+                alert('Mã này chưa được gán giải thưởng. Vui lòng liên hệ admin.');
+                return;
+            }
+            
+            const prizeIndex = prizeList.indexOf(prize);
+            if (prizeIndex === -1 && prize !== 'May mắn lần sau') {
+                alert('Lỗi phần thưởng!');
+                return;
+            }
+
+            await updateDoc(docRef, { used: true, usedAt: serverTimestamp(), customerName: customerName || 'Khách', ip: userIP });
+            currentCodeDoc = { ref: docRef, prize: prize };
+            currentPrize = prize;
+            isCardPrize = prize.includes('Thẻ ĐT');
+
+            spinToPrize(prizeIndex, () => {
+                defaultMsg.classList.add('hidden');
+                spinResult.classList.remove('hidden');
+                spinResult.innerHTML = `🎉 <span style="font-size:1.6rem;">CHÚC MỪNG!</span><br><strong>${prize}</strong> 🎉`;
+
+                if (prize === 'May mắn lần sau') {
+                    spinResult.innerHTML += '<br>😊 Chúc may mắn lần sau!';
+                } else {
+                    if (customerName) modalTitle.innerText = `🎉 CHÚC MỪNG ${customerName}!`;
+                    else modalTitle.innerText = '🎉 CHÚC MỪNG!';
+                    
+                    if (isCardPrize) {
+                        emailFormModal.classList.add('hidden');
+                        phoneFormModal.classList.remove('hidden');
+                    } else {
+                        phoneFormModal.classList.add('hidden');
+                        emailFormModal.classList.remove('hidden');
+                    }
+                    prizeModal.classList.remove('hidden');
+                }
+            });
+
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+
+    async function handleSubmitPrizeModal() {
+        if (!currentCodeDoc) return;
+        
+        try {
+            if (isCardPrize) {
+                const carrier = carrierSelectModal.value;
+                const phone = phoneInputModal.value.trim();
+                if (!carrier) return alert('Chọn nhà mạng');
+                if (!phone || !/^\d{9,11}$/.test(phone)) return alert('Số điện thoại không hợp lệ');
+                await updateDoc(currentCodeDoc.ref, { carrier, phone });
+            } else {
+                const email = emailInputModal.value.trim();
+                if (!email || !email.includes('@')) return alert('Email không hợp lệ');
+                await updateDoc(currentCodeDoc.ref, { email });
+            }
+            
+            prizeModal.classList.add('hidden');
+            spinResult.innerHTML += '<br><br>✅ Thông tin đã ghi nhận! Phần thưởng sẽ gửi trong 2 giờ tới. Trân trọng!';
+            
+            emailInputModal.value = '';
+            phoneInputModal.value = '';
+            carrierSelectModal.value = '';
+            currentCodeDoc = null;
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    }
+
+    closePrizeModalBtn.addEventListener('click', () => {
+        prizeModal.classList.add('hidden');
+        emailInputModal.value = '';
+        phoneInputModal.value = '';
+        carrierSelectModal.value = '';
+    });
+
+    // Điểm danh
+    dailyCheckinBtn.addEventListener('click', () => {
+        checkinModal.classList.remove('hidden');
+        checkinResultArea.classList.add('hidden');
+        checkinPhone.value = '';
+        submitCheckinBtn.style.display = 'block';
+    });
+
+    closeCheckinBtn.addEventListener('click', () => {
+        checkinModal.classList.add('hidden');
+    });
+
+    submitCheckinBtn.addEventListener('click', async () => {
+        const phone = checkinPhone.value.trim();
+        if (!phone || !/^\d{9,11}$/.test(phone)) return alert('Số điện thoại không hợp lệ');
+        
+        try {
+            // Nếu là số admin thì không check IP
+            if (phone !== ADMIN_TEST_PHONE) {
+                const ip = userIP;
+                if (ip === 'unknown') return alert('Không xác định được IP');
+                
+                const today = new Date().toISOString().split('T')[0];
+                const q = query(collection(db, "daily_checkin"), where("ip", "==", ip), where("date", "==", today));
+                const snap = await getDocs(q);
+                
+                // Kiểm tra nếu có bất kỳ document nào
+                let alreadyChecked = false;
+                snap.forEach(() => { alreadyChecked = true; });
+                
+                if (alreadyChecked) {
+                    alert('IP này đã điểm danh hôm nay!');
+                    return;
+                }
+            }
+            
+            const code = 'CK' + Math.random().toString(36).substring(2, 8).toUpperCase();
+            await setDoc(doc(db, "spin_codes", code), {
+                prize: 'Chờ gán',
+                used: false,
+                disabled: false,
+                createdAt: serverTimestamp(),
+                phone: phone,
+                ip: userIP,
+                checkin: true,
+                checkinDate: new Date().toISOString().split('T')[0]
+            });
+            
+            if (phone !== ADMIN_TEST_PHONE) {
+                await setDoc(doc(db, "daily_checkin", userIP + '_' + new Date().toISOString().split('T')[0]), {
+                    ip: userIP,
+                    phone: phone,
+                    date: new Date().toISOString().split('T')[0],
+                    timestamp: serverTimestamp()
+                });
+            }
+            
+            generatedCode.innerText = code;
+            checkinResultArea.classList.remove('hidden');
+            submitCheckinBtn.style.display = 'none';
+            
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    });
+
+    copyCodeBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(generatedCode.innerText);
+        alert('Đã copy mã: ' + generatedCode.innerText);
+    });
+
+    // Đố vui - đã sửa lỗi snap.empty
+    quizBtn.addEventListener('click', async () => {
+        if (userIP === 'unknown') {
+            alert('Không xác định được IP, vui lòng thử lại');
+            return;
+        }
+        
+        try {
+            // Kiểm tra IP đã chơi hôm nay chưa (trừ admin)
+            if (userIP !== ADMIN_TEST_PHONE) {
+                const today = new Date().toISOString().split('T')[0];
+                const q = query(collection(db, "quiz_attempts"), where("ip", "==", userIP), where("date", "==", today));
+                const snap = await getDocs(q);
+                
+                // Kiểm tra nếu có bất kỳ document nào
+                let alreadyPlayed = false;
+                snap.forEach(() => { alreadyPlayed = true; });
+                
+                if (alreadyPlayed) {
+                    alert('Bạn đã tham gia đố vui hôm nay rồi!');
+                    return;
+                }
+            }
+            
+            // Hiển thị câu hỏi
+            let html = '';
+            // Lấy 5 câu đầu tiên
+            const questionsToShow = quizQuestions.slice(0, 5);
+            questionsToShow.forEach((q, index) => {
+                html += `
+                    <div class="question-item">
+                        <div class="question-text">Câu ${index+1}: ${q.question}</div>
+                        <div class="options">
+                            ${q.options.map((opt, optIndex) => `
+                                <label class="option">
+                                    <input type="radio" name="q${index}" value="${optIndex}">
+                                    ${opt}
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+            quizQuestionsDiv.innerHTML = html;
+            quizModal.classList.remove('hidden');
+        } catch (e) {
+            alert('Lỗi khi tải câu hỏi: ' + e.message);
+        }
+    });
+
+    closeQuizBtn.addEventListener('click', () => {
+        quizModal.classList.add('hidden');
+    });
+
+    submitQuizBtn.addEventListener('click', async () => {
+        const answers = [];
+        for (let i = 0; i < 5; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!selected) {
+                alert(`Vui lòng chọn đáp án câu ${i+1}`);
+                return;
+            }
+            answers.push(parseInt(selected.value));
+        }
+        
+        // Tính số câu đúng
+        let correctCount = 0;
+        for (let i = 0; i < 5; i++) {
+            if (answers[i] === quizQuestions[i].correct) correctCount++;
+        }
+        
+        // Lưu kết quả vào Firebase
+        try {
+            const today = new Date().toISOString().split('T')[0];
+            
+            // Lưu kết quả quiz
+            await setDoc(doc(db, "quiz_attempts", userIP + '_' + today), {
+                ip: userIP,
+                date: today,
+                answers: answers,
+                correctCount: correctCount,
+                timestamp: serverTimestamp()
+            });
+            
+            if (correctCount === 5) {
+                // Tạo mã quay thưởng
+                const code = 'QZ' + Math.random().toString(36).substring(2, 8).toUpperCase();
+                await setDoc(doc(db, "spin_codes", code), {
+                    prize: 'Chờ gán',
+                    used: false,
+                    disabled: false,
+                    createdAt: serverTimestamp(),
+                    ip: userIP,
+                    quiz: true,
+                    quizDate: today,
+                    correctCount: 5
+                });
+                alert(`🎉 Chúc mừng bạn đã trả lời đúng 5/5 câu! Mã quay thưởng của bạn là: ${code}. Mã có hiệu lực sau 2 tiếng.`);
+            } else {
+                alert(`Bạn trả lời đúng ${correctCount}/5 câu. Chúc may mắn lần sau!`);
+            }
+            quizModal.classList.add('hidden');
+        } catch (e) {
+            alert('Lỗi: ' + e.message);
+        }
+    });
+
+    // Cập nhật câu chúc theo tên
+    function updateGreeting() {
+        const name = nameInput.value.trim();
+        if (name) {
+            const randomGreet = greetings[Math.floor(Math.random() * greetings.length)];
+            greetingBox.innerHTML = `🌟 ${name} ơi, ${randomGreet} 🌟`;
+        } else {
+            greetingBox.innerHTML = '';
+        }
+    }
+    nameInput.addEventListener('input', updateGreeting);
+    setInterval(() => {
+        if (nameInput.value.trim()) updateGreeting();
+    }, 20000);
+
+    // Event listeners
+    spinBtn.addEventListener('click', handleSpin);
+    submitPrizeModalBtn.addEventListener('click', handleSubmitPrizeModal);
+    logoutBtn.addEventListener('click', () => {
+        sessionStorage.removeItem('admin');
+        showAdminPanel(false);
+    });
+    generateBtn.addEventListener('click', generateCode);
+    disableCodeBtn.addEventListener('click', disableCode);
+    assignPrizeBtn.addEventListener('click', assignPrize);
+
+    codeInput.addEventListener('keyup', (e) => {
+        if (e.key === 'Enter' && !adminStep) spinBtn.click();
+    });
+
+    if (isAdminLoggedIn()) showAdminPanel(true);
+</script>
+</body>
+</html>
